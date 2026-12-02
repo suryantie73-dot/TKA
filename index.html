@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektif Perasaan - Media Belajar Emosi TK</title>
+    <style>
+        :root {
+            --bg-color: #FFF9E6;
+            --card-bg: #FFFFFF;
+            --primary: #FF8C42;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --text-dark: #2F3E46;
+            --success: #52B788;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#FFE66D 2px, transparent 2px);
+            background-size: 30px 30px;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 15px 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            margin: 20px 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background-color: white;
+            border: 4px solid var(--secondary);
+            color: var(--text-dark);
+            padding: 12px 22px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 var(--secondary);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 0 #38A39C;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 5px solid var(--accent);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Bagian 1: Kenali Emosi */
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .emotion-card {
+            background: #F8F9FA;
+            border: 4px solid #E9ECEF;
+            border-radius: 22px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .emotion-card:hover {
+            transform: scale(1.06);
+            border-color: var(--primary);
+        }
+
+        .emoji-big {
+            font-size: 4.5rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .emotion-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .info-box {
+            margin-top: 25px;
+            background: #E8F8F5;
+            border: 3px dashed var(--secondary);
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-box h2 {
+            margin: 0 0 8px 0;
+            color: #1D7874;
+            font-size: 1.6rem;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        /* Bagian 2: Kuis Detektif Cerita */
+        .story-card {
+            background: #FFF3CD;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 15px 0;
+            font-size: 1.35rem;
+            line-height: 1.6;
+            border: 3px solid #FFDA6A;
+        }
+
+        .quiz-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .quiz-btn {
+            background: white;
+            border: 4px solid #CBD5E1;
+            border-radius: 20px;
+            padding: 15px 25px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 130px;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .feedback-msg {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            min-height: 40px;
+            padding: 10px;
+            border-radius: 15px;
+        }
+
+        .next-btn {
+            margin-top: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 4px 0 #D96B27;
+        }
+
+        /* Bagian 3: Napas Bunga & Lilin */
+        .breathing-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .breath-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #A8E6CF, #4ECDC4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 0 25px rgba(78, 205, 196, 0.5);
+            transition: transform 3.5s ease-in-out, background 1s;
+            margin: 30px 0;
+        }
+
+        .breath-circle.inhale {
+            transform: scale(1.45);
+            background: radial-gradient(circle, #FFD3B6, #FF8B94);
+        }
+
+        .breath-circle.exhale {
+            transform: scale(0.95);
+            background: radial-gradient(circle, #A8E6CF, #4ECDC4);
+        }
+
+        .breath-instruction {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #1D7874;
+            min-height: 45px;
+        }
+
+        .start-breath-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #3B8A66;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌈 Detektif Perasaan Anak TK 🌈</h1>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('kenali', this)">1. Kenali Emosiku</button>
+        <button class="nav-btn" onclick="switchTab('kuis', this)">2. Tebak Perasaan Teman</button>
+        <button class="nav-btn" onclick="switchTab('napas', this)">3. Napas Bunga & Lilin</button>
+    </nav>
+
+    <div class="container">
+        <!-- TAB 1: KENALI EMOSI -->
+        <div id="kenali" class="section active">
+            <h2>Klik wajah di bawah untuk mengenal perasaannya!</h2>
+            <div class="emotion-grid">
+                <div class="emotion-card" onclick="showEmotion('senang')">
+                    <span class="emoji-big">😄</span>
+                    <span class="emotion-title">Senang</span>
+                </div>
+                <div class="emotion-card" onclick="showEmotion('sedih')">
+                    <span class="emoji-big">😢</span>
+                    <span class="emotion-title">Sedih</span>
+                </div>
+                <div class="emotion-card" onclick="showEmotion('marah')">
+                    <span class="emoji-big">😠</span>
+                    <span class="emotion-title">Marah</span>
+                </div>
+                <div class="emotion-card" onclick="showEmotion('takut')">
+                    <span class="emoji-big">😨</span>
+                    <span class="emotion-title">Takut</span>
+                </div>
+                <div class="emotion-card" onclick="showEmotion('kecewa')">
+                    <span class="emoji-big">😞</span>
+                    <span class="emotion-title">Kecewa</span>
+                </div>
+            </div>
+
+            <div class="info-box" id="emotion-detail">
+                <h2>Halo Anak Hebat! 👋</h2>
+                <p>Pilih salah satu gambar wajah di atas untuk melihat cerita dan cara mengungkapkannya.</p>
+            </div>
+        </div>
+
+        <!-- TAB 2: KUIS CERITA EMPATI -->
+        <div id="kuis" class="section">
+            <h2>Bantu Tebak Perasaan & Sikap Baik! 🕵️‍♂️</h2>
+            <div class="story-card" id="story-text">Memuat cerita...</div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="feedback-msg" id="quiz-feedback"></div>
+            <button class="next-btn" id="next-quiz-btn" onclick="nextQuestion()">Cerita Berikutnya ➡️</button>
+        </div>
+
+        <!-- TAB 3: LATIHAN NAPAS -->
+        <div id="napas" class="section">
+            <h2>Latihan Menenangkan Diri 🧘‍♀️</h2>
+            <p style="font-size: 1.15rem;">Saat hatimu sedang marah atau kesal, ayo tarik napas seperti mencium bunga harum, lalu tiup lilin pelan-pelan!</p>
+            <div class="breathing-area">
+                <div class="breath-circle" id="breath-circle">🌸</div>
+                <div class="breath-instruction" id="breath-text">Siap untuk mulai?</div>
+                <button class="start-breath-btn" id="breath-btn" onclick="toggleBreathing()">Mulai Napas Ajaib</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efek Suara Sederhana (Web Audio API - tanpa file eksternal)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.15);
+            setTimeout(() => playTone(659.25, 'sine', 0.15), 120);
+            setTimeout(() => playTone(783.99, 'sine', 0.3), 240);
+        }
+
+        function playTryAgainSound() {
+            playTone(300, 'triangle', 0.25);
+        }
+
+        // Navigasi Tab
+        function switchTab(tabId, btn) {
+            playTone(440, 'sine', 0.1);
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+            if (tabId === 'kuis') loadQuestion();
+        }
+
+        // Data Tab 1: Kenali Emosi
+        const emotionsData = {
+            senang: {
+                title: "😄 Ini Wajah SENANG!",
+                cause: "Muncul saat bermain bersama teman, dipeluk Ayah Ibu, atau berhasil menyelesaikan tugas.",
+                action: "Kata yang tepat: \"Aku senang sekali hari ini! Ayo kita berbagi kebahagiaan!\""
+            },
+            sedih: {
+                title: "😢 Ini Wajah SEDIH",
+                cause: "Muncul saat mainan kesayangan hilang, jatuh sakit, atau merindukan orang tua.",
+                action: "Kata yang tepat: \"Aku sedang sedih, bolehkah aku dipeluk atau ditemani sebentar?\""
+            },
+            marah: {
+                title: "😠 Ini Wajah MARAH",
+                cause: "Muncul saat mainan direbut teman atau diganggu saat sedang fokus bermain.",
+                action: "Cara tepat: Tarik napas dalam, jangan memukul, katakan: \"Aku marah kalau mainanku direbut.\""
+            },
+            takut: {
+                title: "😨 Ini Wajah TAKUT",
+                cause: "Muncul saat mendengar suara petir keras, berada di tempat gelap, atau melihat hewan besar.",
+                action: "Kata yang tepat: \"Aku merasa takut, tolong temani aku ya.\""
+            },
+            kecewa: {
+                title: "😞 Ini Wajah KECEWA",
+                cause: "Muncul saat menara balok yang disusun tinggi tiba-tiba roboh atau kalah dalam permainan.",
+                action: "Cara tepat: Tarik napas pelan, katakan: \"Aku kecewa menaraku jatuh, tapi aku mau coba susun lagi!\""
+            }
+        };
+
+        function showEmotion(key) {
+            playTone(587.33, 'sine', 0.15);
+            const data = emotionsData[key];
+            const box = document.getElementById('emotion-detail');
+            box.innerHTML = `
+                <h2>${data.title}</h2>
+                <p><strong>Penyebabnya:</strong> ${data.cause}</p>
+                <p><strong>Cara Mengungkapkannya:</strong> ${data.action}</p>
+            `;
+        }
+
+        // Data Tab 2: Kuis Cerita & Empati
+        const quizData = [
+            {
+                story: "🧸 Rina sedang mewarnai gambar bunga. Tiba-tiba krayon merahnya patah menjadi dua. Apa perasaan Rina?",
+                options: [
+                    { emoji: "😄", text: "Senang", correct: false },
+                    { emoji: "😞", text: "Kecewa", correct: true },
+                    { emoji: "😨", text: "Takut", correct: false }
+                ],
+                feedback: "Hebat! Rina merasa kecewa. Kita bisa menghiburnya dan meminjamkan krayon kita!"
+            },
+            {
+                story: "🏃‍♂️ Budi berlari dan tidak sengaja menyenggol Siti sampai terjatuh. Apa yang sebaiknya Budi lakukan?",
+                options: [
+                    { emoji: "🤝", text: "Minta Maaf & Menolong", correct: true },
+                    { emoji: "🙈", text: "Lari Bersembunyi", correct: false },
+                    { emoji: "😠", text: "Ikut Marah", correct: false }
+                ],
+                feedback: "Pintar sekali! Meminta maaf dan membantu teman bangun adalah tanda anak yang peduli!"
+            },
+            {
+                story: "⛈️ Di luar hujan deras dan terdengar suara petir 'DUAR!'. Edo menutup telinganya. Apa yang dirasakan Edo?",
+                options: [
+                    { emoji: "😄", text: "Senang", correct: false },
+                    { emoji: "😨", text: "Takut", correct: true },
+                    { emoji: "😠", text: "Marah", correct: false }
+                ],
+                feedback: "Tepat! Edo merasa takut. Kita bisa menenangkannya dengan berkata, 'Jangan takut Edo, kita aman di dalam kelas.'"
+            },
+            {
+                story: "🚂 Ada satu kereta mainan di kelas, dan Dina serta Toni sama-sama ingin memainkannya. Apa solusi terbaiknya?",
+                options: [
+                    { emoji: "😤", text: "Saling Merebut", correct: false },
+                    { emoji: "🔄", text: "Bermain Bergantian", correct: true },
+                    { emoji: "😢", text: "Menangis Keras", correct: false }
+                ],
+                feedback: "Luar biasa! Bermain bergantian dan berbagi membuat semua teman merasa senang!"
+            }
+        ];
+
+        let currentQ = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQ];
+            document.getElementById('story-text').innerText = q.story;
+            document.getElementById('quiz-feedback').innerText = "";
+            document.getElementById('quiz-feedback').style.background = "transparent";
+            document.getElementById('next-quiz-btn').style.display = "none";
+
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = "";
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.innerHTML = `<span style="font-size:2.8rem;">${opt.emoji}</span><span>${opt.text}</span>`;
+                btn.onclick = () => checkAnswer(opt.correct, q.feedback);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(isCorrect, feedbackText) {
+            const fb = document.getElementById('quiz-feedback');
+            if (isCorrect) {
+                playSuccessSound();
+                fb.style.background = "#D8F3DC";
+                fb.style.color = "#1B4332";
+                fb.innerText = "🌟 " + feedbackText;
+                document.getElementById('next-quiz-btn').style.display = "inline-block";
+            } else {
+                playTryAgainSound();
+                fb.style.background = "#FFE5D9";
+                fb.style.color = "#9B2226";
+                fb.innerText = "🤔 Hmm, coba pikirkan lagi bersama teman-teman ya!";
+            }
+        }
+
+        function nextQuestion() {
+            currentQ = (currentQ + 1) % quizData.length;
+            loadQuestion();
+        }
+
+        // Tab 3: Napas Bunga dan Lilin
+        let breathingInterval = null;
+        let isBreathing = false;
+
+        function toggleBreathing() {
+            const btn = document.getElementById('breath-btn');
+            const circle = document.getElementById('breath-circle');
+            const text = document.getElementById('breath-text');
+
+            if (isBreathing) {
+                clearInterval(breathingInterval);
+                isBreathing = false;
+                btn.innerText = "Mulai Napas Ajaib";
+                circle.className = "breath-circle";
+                circle.innerText = "🌸";
+                text.innerText = "Hati sudah lebih tenang dan senang! 😊";
+                return;
+            }
+
+            isBreathing = true;
+            btn.innerText = "Selesai Latihan";
+
+            const runCycle = () => {
+                // Tarik napas (Cium Bunga)
+                playTone(392, 'sine', 0.4);
+                circle.className = "breath-circle inhale";
+                circle.innerText = "🌸";
+                text.innerText = "Tarik napas pelan... cium bunga harum (1.. 2.. 3..)";
+
+                // Hembuskan napas (Tiup Lilin)
+                setTimeout(() => {
+                    if (!isBreathing) return;
+                    playTone(293.66, 'sine', 0.4);
+                    circle.className = "breath-circle exhale";
+                    circle.innerText = "🕯️";
+                    text.innerText = "Hembuskan pelan... tiup lilinnya (1.. 2.. 3..)";
+                }, 4000);
+            };
+
+            runCycle();
+            breathingInterval = setInterval(runCycle, 8000);
+        }
+    </script>
+</body>
+</html>
